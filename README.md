@@ -1,62 +1,57 @@
-# Web Development Project 5 - *AstroDash*
+# Web Development Project 6 - *AstroDash*
 
 Submitted by: **Nameera Afrose**
 
-This web app: **AstroDash is a data dashboard that pairs a 16-day weather forecast (fetched live from the free Open-Meteo API) with the moon's phase and moonrise time for each of those days. It surfaces summary stats about the upcoming stretch of days, and lets you search by date and filter by moon illumination / phase, so you can quickly spot things like an upcoming hot, bright, full-moon week.**
-
-Time spent: **4** hours spent in total
+Time spent: **3** hours spent in total
 
 ## Required Features
 
 The following **required** functionality is completed:
 
-- [x] **The site has a dashboard displaying a list of data fetched using an API call**
-  - The dashboard displays 16 unique days (one per row)
-  - Each row includes temperature, moonrise time, illumination %, and moon phase (four features)
-- [x] **`useEffect` React hook and `async`/`await` are used**
-  - `App.jsx` uses `useEffect` + an `async` function with `await fetch(...)` to load the forecast whenever the selected city changes
-- [x] **The app dashboard includes at least three summary statistics about the data**
-  - Average high temperature across the fetched days
-  - Hottest day (max temperature + its date)
-  - Most common moon phase across the fetched days (mode)
-- [x] **A search bar allows the user to search for an item in the fetched data**
-  - The search bar filters rows by date, matching only rows whose date contains the query
-  - The list of results updates on every keystroke (no submit button needed)
-- [x] **An additional filter allows the user to restrict displayed items by specified categories**
-  - A moon-illumination slider filters by a *different* attribute than the date search bar
-  - The filter correctly restricts rows to those at or below the selected illumination %
-  - The table updates live as the slider is dragged
+- [ ] **Clicking on an item in the list view displays more details about it**
+  - Clicking on an item in the dashboard list navigates to a detail view for that item
+  - Detail view includes extra information about the item not included in the dashboard view
+  - The same sidebar is displayed in detail view as in dashboard view
+  - *To ensure an accurate grade, your sidebar **must** be viewable when showing the details view in your recording.*
+- [ ] **Each detail view of an item has a direct, unique URL link to that item’s detail view page**
+  -  *To ensure an accurate grade, the URL/address bar of your web browser **must** be viewable in your recording.*
+- [ ] **The app includes at least two unique charts developed using the fetched data that tell an interesting story**
+  - At least two charts should be incorporated into the dashboard view of the site
+  - Each chart should describe a different aspect of the dataset
+
 
 The following **optional** features are implemented:
 
-- [x] Multiple filters can be applied simultaneously
-  - Date search + illumination slider + moon phase dropdown can all be active at once
-- [x] Filters use different input types
-  - Text input (date search), range slider (illumination bound), dropdown (moon phase category)
-- [x] The user can enter specific bounds for filter values
-  - The illumination slider lets the user pick an exact 0-100% upper bound
+- [ ] The site’s customized dashboard contains more content that explains what is interesting about the data 
+  - e.g., an additional description, graph annotation, suggestion for which filters to use, or an additional page that explains more about the data
+- [ ] The site allows users to toggle between different data visualizations
+  - User should be able to use some mechanism to toggle between displaying and hiding visualizations 
 
+  
 The following **additional** features are implemented:
 
-* [x] A city selector (New York, Los Angeles, London, Tokyo, Sydney) re-fetches live weather for the chosen location
-* [x] A moon icon that visually renders the real illumination shape (via an SVG mask) rather than a static icon
-* [x] An About page (via the sidebar) explaining the data sources
+* [ ] List anything else that you added to improve the site's functionality!
 
 ## Video Walkthrough
 
 Here's a walkthrough of implemented user stories:
 
-<img src='https://www.loom.com/share/bffd100ea8af440fb6667b8ebccb7adb' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+VideoWalkthrough: https://www.loom.com/share/54406326177c4e4aba7d94cbf0cf6d40
 
-GIF created with ...
+<!-- Replace this with whatever GIF tool you used! -->
+GIF created with ...  
+<!-- Recommended tools:
+[Kap](https://getkap.co/) for macOS
+[ScreenToGif](https://www.screentogif.com/) for Windows
+[peek](https://github.com/phw/peek) for Linux. -->
 
 ## Notes
 
-There's no simple free API that returns both weather and moonrise/phase for arbitrary dates. Temperature comes live from Open-Meteo; moon phase and moonrise are computed locally from the calendar date using the synodic month (29.53 days), since real moonrise times require full ephemeris data beyond this project's scope. This is called out in `src/utils/moon.js` and on the About page.
+Describe any challenges encountered while building the app.
 
 ## License
 
-    Copyright 2026 Nameera Afrose
+    Copyright [yyyy] [name of copyright owner]
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
