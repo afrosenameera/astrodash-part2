@@ -1,5 +1,5 @@
 // Open-Meteo (https://open-meteo.com) is a free, no-API-key-required
-// public weather API. We use its 16-day daily forecast endpoint.
+// public weather API.
 
 const CITIES = {
   'New York, USA': { lat: 40.7128, lon: -74.006, tz: 'America/New_York' },
@@ -11,6 +11,7 @@ const CITIES = {
 
 export const CITY_NAMES = Object.keys(CITIES);
 
+/** 16-day forecast used by the dashboard. */
 export async function fetchForecast(cityName) {
   const city = CITIES[cityName];
   if (!city) throw new Error(`Unknown city: ${cityName}`);
@@ -25,17 +26,45 @@ export async function fetchForecast(cityName) {
   });
 
   const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
-
   if (!response.ok) {
     throw new Error(`Weather API request failed with status ${response.status}`);
   }
-
   const data = await response.json();
 
-  // data.daily.time is an array of "YYYY-MM-DD" strings,
-  // data.daily.temperature_2m_max is a parallel array of numbers.
   return data.daily.time.map((dateStr, i) => ({
     date: dateStr,
     temperatureF: data.daily.temperature_2m_max[i],
   }));
+}
+
+/**
+ * Single-day temperature lookup, used by the detail view so a direct link
+ * (e.g. someone opening /2026-07-20 without visiting the dashboard first)
+ * still has real data to show.
+ */
+export async function fetchTemperatureForDate(cityName, dateStr) {
+  const city = CITIES[cityName];
+  if (!city) throw new Error(`Unknown city: ${cityName}`);
+
+  const params = new URLSearchParams({
+    latitude: city.lat,
+    longitude: city.lon,
+    daily: 'temperature_2m_max',
+    temperature_unit: 'fahrenheit',
+    timezone: city.tz,
+    start_date: dateStr,
+    end_date: dateStr,
+  });
+
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(`Weather API request failed with status ${response.status}`);
+  }
+  const data = await response.json();
+
+  if (!data.daily.time.length) return null;
+  return {
+    date: data.daily.time[0],
+    temperatureF: data.daily.temperature_2m_max[0],
+  };
 }

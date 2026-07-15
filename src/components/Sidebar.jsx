@@ -1,10 +1,12 @@
+import { NavLink } from 'react-router-dom';
+
 const NAV_ITEMS = [
-  { key: 'dashboard', label: 'Dashboard', icon: '🏠' },
-  { key: 'search', label: 'Search', icon: '🔍' },
-  { key: 'about', label: 'About', icon: 'ℹ️' },
+  { to: '/', label: 'Dashboard', end: true },
+  { to: '/', label: 'Search', end: true },
+  { to: '/about', label: 'About', end: true },
 ];
 
-export default function Sidebar({ active, onNavigate }) {
+export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -13,14 +15,15 @@ export default function Sidebar({ active, onNavigate }) {
       </div>
       <nav className="sidebar-nav">
         {NAV_ITEMS.map((item) => (
-          <button
-            key={item.key}
-            className={`sidebar-link ${active === item.key ? 'active' : ''}`}
-            onClick={() => onNavigate(item.key)}
+          <NavLink
+            key={item.label}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
           >
             <span className="sidebar-link-icon">{item.icon}</span>
             <span>{item.label}</span>
-          </button>
+          </NavLink>
         ))}
       </nav>
     </aside>
